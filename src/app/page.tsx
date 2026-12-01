@@ -1136,99 +1136,104 @@ export default function RealtyAdminPortal() {
     <div className="min-h-screen bg-[#fffdf7]">
       {/* HEADER */}
       <header className="sticky top-0 z-40 border-b border-emerald-950/10 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-          <div className="flex items-center gap-4">
+        <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-2 px-4 sm:px-8">
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <Image
               src="/midlex-logo.png"
               alt="Midlex Realty"
               width={140}
               height={50}
-              className="h-10 w-auto object-contain"
+              className="h-8 sm:h-10 w-auto object-contain shrink-0"
             />
-            <div className="border-l border-emerald-900/15 pl-3">
-              <span className="rounded bg-[#ddb849] px-2 py-0.5 text-[10px] font-black uppercase text-[#073d22]">
+            <div className="border-l border-emerald-900/15 pl-2.5 sm:pl-3 min-w-0">
+              <span className="inline-block rounded bg-[#ddb849] px-2 py-0.5 text-[10px] font-black uppercase text-[#073d22]">
                 Admin Portal
               </span>
-              <p className="text-xs font-black text-[#073d22]">
+              <p className="hidden sm:block text-xs font-black text-[#073d22] truncate">
                 midlex-reality-admin
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <a
               href={MARKETPLACE_URL}
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-emerald-950/15 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-950/15 p-2 sm:px-4 sm:py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+              title="Open Live Marketplace"
             >
-              Live Marketplace <ExternalLink size={13} />
+              <span className="hidden sm:inline">Live Marketplace</span>
+              <ExternalLink size={15} />
             </a>
             <button
               onClick={() => setGuideModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2 text-xs font-black text-amber-900 hover:bg-amber-100 transition shadow-xs"
+              className="flex items-center gap-1.5 rounded-xl bg-amber-50 border border-amber-200 p-2 sm:px-3.5 sm:py-2 text-xs font-black text-amber-900 hover:bg-amber-100 transition shadow-xs"
               title="Instructions for uploading photos and videos"
             >
-              <BookOpen size={14} className="text-[#a87835]" /> Media Guide
+              <BookOpen size={15} className="text-[#a87835]" />
+              <span className="hidden sm:inline">Media Guide</span>
             </button>
             <button
               onClick={loadData}
-              className="rounded-xl border border-emerald-950/15 p-2.5 text-slate-700 hover:bg-slate-50 transition"
+              className="rounded-xl border border-emerald-950/15 p-2 sm:p-2.5 text-slate-700 hover:bg-slate-50 transition"
               title="Refresh Catalogue"
             >
               <RefreshCw size={16} />
             </button>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-2.5 text-xs font-black text-red-700 hover:bg-red-100 transition"
+              className="flex items-center gap-1.5 rounded-xl bg-red-50 p-2 sm:px-4 sm:py-2.5 text-xs font-black text-red-700 hover:bg-red-100 transition"
+              title="Logout"
             >
-              <LogOut size={15} /> Logout
+              <LogOut size={15} />
+              <span className="hidden sm:inline">Logout</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* MAIN BODY */}
-      <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+      <main className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-8">
         {/* TOP STATS & TABS */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
-          <div className="flex flex-wrap gap-2">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between border-b border-slate-200 pb-5 sm:pb-6">
+          <div className="flex gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap">
             <button
               onClick={() => setActiveTab("properties")}
-              className={`flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-black transition ${
+              className={`shrink-0 flex items-center gap-1.5 sm:gap-2 rounded-xl px-3.5 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-black transition ${
                 activeTab === "properties"
                   ? "bg-[#073d22] text-white shadow-sm"
                   : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
               }`}
             >
-              <Building2 size={16} /> Properties ({properties.length})
+              <Building2 size={15} /> Properties ({properties.length})
             </button>
             <button
               onClick={() => setActiveTab("inquiries")}
-              className={`flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-black transition ${
+              className={`shrink-0 flex items-center gap-1.5 sm:gap-2 rounded-xl px-3.5 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-black transition ${
                 activeTab === "inquiries"
                   ? "bg-[#073d22] text-white shadow-sm"
                   : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
               }`}
             >
-              <MessageSquare size={16} /> Customer Inquiries ({inquiries.length})
+              <MessageSquare size={15} /> Inquiries ({inquiries.length})
             </button>
             <button
               onClick={() => setActiveTab("admins")}
-              className={`flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-black transition ${
+              className={`shrink-0 flex items-center gap-1.5 sm:gap-2 rounded-xl px-3.5 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-black transition ${
                 activeTab === "admins"
                   ? "bg-[#073d22] text-white shadow-sm"
                   : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
               }`}
             >
-              <Users size={16} /> Admin Accounts ({admins.length})
+              <Users size={15} /> Admins ({admins.length})
             </button>
           </div>
 
           {activeTab === "properties" && (
             <button
               onClick={openCreate}
-              className="flex items-center gap-2 rounded-xl bg-[#a87835] px-6 py-3 text-sm font-black text-white shadow-md hover:bg-[#8f6429] transition"
+              className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#a87835] px-5 py-3 text-sm font-black text-white shadow-md hover:bg-[#8f6429] transition"
             >
               <Plus size={18} /> Post New Property
             </button>
@@ -1241,7 +1246,7 @@ export default function RealtyAdminPortal() {
                 generateRandomPassword();
                 setAdminModalOpen(true);
               }}
-              className="flex items-center gap-2 rounded-xl bg-[#073d22] px-6 py-3 text-sm font-black text-white shadow-md hover:bg-[#094e2b] transition"
+              className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#073d22] px-5 py-3 text-sm font-black text-white shadow-md hover:bg-[#094e2b] transition"
             >
               <UserPlus size={18} /> Create New Admin
             </button>
@@ -1366,9 +1371,130 @@ export default function RealtyAdminPortal() {
                 )}
               </div>
             ) : (
-              <div className="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[840px] text-left">
+              <>
+                {/* Mobile Card View */}
+                <div className="mt-5 grid gap-3 md:hidden">
+                  {filtered.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+                    >
+                      <div className="flex items-start gap-3">
+                        <img
+                          src={
+                            item.images?.[0] ||
+                            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80"
+                          }
+                          alt={item.title}
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            if (!target.dataset.fallback) {
+                              target.dataset.fallback = "true";
+                              target.src =
+                                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80";
+                            }
+                          }}
+                          className="h-16 w-20 shrink-0 rounded-xl object-cover border border-slate-200"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="font-black text-sm text-[#073d22] truncate">
+                            {item.title}
+                          </p>
+                          <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5 truncate">
+                            <MapPin size={12} className="text-[#a87835] shrink-0" />{" "}
+                            <span className="truncate">{item.location}</span>
+                          </p>
+                          <p className="mt-1 text-sm font-black text-[#073d22]">
+                            {formatPrice(item.price)}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-slate-700">{item.category}</span>
+                          <span className="text-[10px] font-black text-[#a87835]">
+                            {(item.offerTypes || ["SALE"]).join(" · ")}
+                          </span>
+                        </div>
+                        <span className="font-bold text-slate-500">
+                          {item.images.length} Photos{item.videoUrl ? " · Video" : ""}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <select
+                            value={item.status}
+                            onChange={(e) => togglePropertyStatus(item, e.target.value)}
+                            className={`rounded-full px-2.5 py-1 text-[11px] font-black outline-none border cursor-pointer transition ${
+                              item.status === "AVAILABLE"
+                                ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                                : item.status === "SOLD"
+                                ? "bg-red-50 text-red-800 border-red-200"
+                                : "bg-amber-50 text-amber-800 border-amber-200"
+                            }`}
+                          >
+                            <option value="AVAILABLE">Available</option>
+                            <option value="RESERVED">Reserved</option>
+                            <option value="SOLD">Sold</option>
+                            <option value="OFF_MARKET">Off Market</option>
+                          </select>
+                          <button
+                            type="button"
+                            onClick={() => togglePropertyFeatured(item)}
+                            className={`rounded-lg p-1.5 transition ${
+                              item.featured
+                                ? "text-[#ddb849] bg-amber-50"
+                                : "text-slate-300 hover:text-amber-500"
+                            }`}
+                            title={item.featured ? "Featured on homepage" : "Feature on homepage"}
+                          >
+                            <Star size={16} fill={item.featured ? "currentColor" : "none"} />
+                          </button>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            onClick={() => handleCopyPropertyLink(item.slug)}
+                            className="rounded-lg bg-slate-100 p-2 text-slate-600"
+                            title="Copy public share link"
+                          >
+                            <Copy size={15} />
+                          </button>
+                          <a
+                            href={`${MARKETPLACE_URL}/properties/${item.slug}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="rounded-lg bg-slate-100 p-2 text-slate-600"
+                            title="View on live marketplace"
+                          >
+                            <ExternalLink size={15} />
+                          </a>
+                          <button
+                            onClick={() => openEdit(item)}
+                            className="rounded-lg bg-amber-50 p-2 text-[#a87835]"
+                            title="Edit listing"
+                          >
+                            <Edit3 size={15} />
+                          </button>
+                          <button
+                            onClick={() => removeProperty(item.id)}
+                            className="rounded-lg bg-red-50 p-2 text-red-600"
+                            title="Delete listing"
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table View */}
+                <div className="mt-6 hidden md:block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[840px] text-left">
                     <thead className="bg-[#073d22] text-white">
                       <tr>
                         <th className="p-4 text-xs font-black uppercase">Property</th>
@@ -1510,6 +1636,7 @@ export default function RealtyAdminPortal() {
                   </table>
                 </div>
               </div>
+              </>
             )}
           </div>
         )}
@@ -1760,9 +1887,99 @@ export default function RealtyAdminPortal() {
                 </button>
               </div>
             ) : (
-              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
+              <>
+                {/* Mobile Admin Cards */}
+                <div className="grid gap-3 md:hidden">
+                  {filteredAdmins.map((admin) => {
+                    const isCurrentActive =
+                      adminUser &&
+                      (adminUser.id === admin.id ||
+                        adminUser.email?.toLowerCase() ===
+                          admin.email.toLowerCase());
+                    const initials =
+                      admin.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")
+                        .toUpperCase()
+                        .slice(0, 2) || "AD";
+                    return (
+                      <div
+                        key={admin.id}
+                        className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-xs ${
+                          isCurrentActive ? "bg-emerald-50/30" : ""
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-black text-xs ${
+                              admin.role === "SUPER_ADMIN"
+                                ? "bg-amber-100 text-[#a87835] border border-amber-300"
+                                : "bg-emerald-100 text-[#073d22] border border-emerald-300"
+                            }`}
+                          >
+                            {initials}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <p className="font-black text-sm text-[#073d22] truncate">
+                                {admin.name}
+                              </p>
+                              {isCurrentActive && (
+                                <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-black text-emerald-800">
+                                  You
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs text-slate-500 truncate">{admin.email}</p>
+                          </div>
+                        </div>
+
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                          <span className="text-xs font-bold text-slate-600">
+                            {admin.role === "SUPER_ADMIN" ? "Super Admin" : "Standard Admin"}
+                          </span>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleCopyAdminCredentials(admin)}
+                              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700"
+                            >
+                              {copiedAdminId === admin.id ? (
+                                <>
+                                  <Check size={13} className="text-emerald-600" /> Copied
+                                </>
+                              ) : (
+                                <>
+                                  <Copy size={13} className="text-slate-400" /> Copy Login
+                                </>
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isCurrentActive || admins.length <= 1}
+                              onClick={() =>
+                                handleDeleteAdmin(admin.id, admin.name, admin.email)
+                              }
+                              className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold ${
+                                isCurrentActive || admins.length <= 1
+                                  ? "bg-slate-100 text-slate-400 cursor-not-allowed opacity-60"
+                                  : "border border-red-200 bg-red-50 text-red-700"
+                              }`}
+                            >
+                              <Trash2 size={13} /> Delete
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop Admin Table */}
+                <div className="hidden md:block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-black uppercase tracking-wider text-slate-500">
                         <th className="py-4 px-6">Administrator</th>
@@ -1895,6 +2112,7 @@ export default function RealtyAdminPortal() {
                   </table>
                 </div>
               </div>
+              </>
             )}
           </div>
         )}
